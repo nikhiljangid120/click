@@ -95,6 +95,23 @@ And from the command line:
    more about how to handle files in parameters.
 ```
 
+```{admonition} Optional Arguments Before Variadic Arguments
+:class: warning
+
+   Declaring an optional argument (`required=False`) before a **required**
+   variadic argument (`nargs=-1, required=True`) is disallowed and raises
+   `TypeError`. Parsing would be ambiguous because Click cannot tell whether
+   the first positional value belongs to the optional argument or to the
+   required variadic argument. Use an option instead.
+
+   An optional argument before an **optional** variadic argument
+   (`nargs=-1`, the default) is allowed, because the first positional value is
+   assigned to the optional argument and any remaining values go to the
+   variadic argument. This ordering can still be confusing for users when
+   passing fewer values than expected, so use it sparingly and prefer an
+   option when clarity matters.
+```
+
 ## Argument Escape Sequences
 
 If you want to process arguments that look like options, like a file
